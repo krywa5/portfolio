@@ -9,16 +9,16 @@ export const navLinks: NavLink[] = [
     path: "/",
   },
   {
-    name: "services",
-    path: "/services",
+    name: "expertise",
+    path: "/expertise",
   },
   {
     name: "resume",
     path: "/resume",
   },
   {
-    name: "projects",
-    path: "/projects",
+    name: "showroom",
+    path: "/showroom",
   },
   {
     name: "contact",

@@ -11,6 +11,11 @@ interface ToastProps {
   type: "success" | "error";
 }
 
+const TEXT_COLOR_CLASS: Record<ToastProps["type"], string> = {
+  success: "text-accent",
+  error: "text-red-500",
+};
+
 export const ToastContent: FunctionComponent<ToastProps> = ({
   title,
   isOpen,
@@ -20,28 +25,20 @@ export const ToastContent: FunctionComponent<ToastProps> = ({
   type,
   ...props
 }) => {
-  const getTextColor = () => {
-    switch (type) {
-      case "success":
-        return "accent";
-      case "error":
-        return "red-600";
-      default:
-        return "white";
-    }
-  };
+  const textColorClass = TEXT_COLOR_CLASS[type] ?? "text-white";
+
   return (
     <>
       <ToastPrimitive.Root
-        className={`grid grid-cols-[auto_max-content] relative self-end items-center max-w-[315px] bg-[#27272c] border border-slate-500 text-${getTextColor()} rounded-md py-4 px-6 shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] [grid-template-areas:_'title_action'_'description_action'] data-[swipe=cancel]:translate-x-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[state=closed]:animate-hide data-[state=open]:animate-slideIn data-[swipe=end]:animate-swipeOut data-[swipe=cancel]:transition-[transform_200ms_ease-out]`}
+        className={`grid grid-cols-[auto_max-content] relative self-end items-center max-w-[340px] bg-[#27272c] border border-slate-600 ${textColorClass} rounded-md py-4 px-6 shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] [grid-template-areas:_'title_action'_'description_action'] data-[swipe=cancel]:translate-x-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[state=closed]:animate-hide data-[state=open]:animate-slideIn data-[swipe=end]:animate-swipeOut data-[swipe=cancel]:transition-[transform_200ms_ease-out]`}
         open={isOpen}
         onOpenChange={setIsOpen}
         {...props}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 pr-4">
           {title && (
             <ToastPrimitive.Title
-              className={`text-${getTextColor()} font-medium [grid-area:_title]`}
+              className={`${textColorClass} font-medium [grid-area:_title]`}
             >
               {title}
             </ToastPrimitive.Title>
@@ -65,7 +62,7 @@ export const ToastContent: FunctionComponent<ToastProps> = ({
         )}
         <ToastPrimitive.Close
           aria-label="Close"
-          className="absolute top-2 right-2"
+          className="absolute top-2 right-2 p-1"
         >
           <IoMdClose className="text-white" />
         </ToastPrimitive.Close>

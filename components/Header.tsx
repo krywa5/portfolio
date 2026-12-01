@@ -14,14 +14,14 @@ const Header: FunctionComponent = () => {
     navLinks.find((link) => link.name === "contact")?.path ?? "/contact";
 
   return (
-    <header className="py-8 xl:py-12 text-white sticky bg-primary top-0 left-0 right-0 z-30 xl:static">
+    <header className="py-6 xl:py-10 text-white sticky bg-primary/95 backdrop-blur-sm border-b border-white/5 top-0 left-0 right-0 z-30">
       <div className="container mx-auto flex justify-between items-center">
         {/* logo */}
         <div className="flex items-center gap-4">
-          <Link href={homePath}>
-            <h1 className="text-4xl font-semibold">
+          <Link href={homePath} aria-label="WWWasilewski — Home">
+            <span className="text-3xl xl:text-4xl font-semibold tracking-tight">
               WWWasilewski<span className="text-accent">.</span>
-            </h1>
+            </span>
           </Link>
           <LocaleSwitcher className="hidden xl:block" variant="desktop" />
         </div>
@@ -29,9 +29,9 @@ const Header: FunctionComponent = () => {
         {/* desktop nav */}
         <div className="hidden xl:flex items-center gap-8">
           <Nav />
-          <Link href={contactPath}>
-            <Button>{t("contact")}</Button>
-          </Link>
+          <Button asChild>
+            <Link href={contactPath}>{t("contact")}</Link>
+          </Button>
         </div>
 
         {/* mobile nav */}

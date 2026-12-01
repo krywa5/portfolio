@@ -1,352 +1,411 @@
 "use client";
-import { FunctionComponent, useEffect, useState } from "react";
-import {
-  FaHtml5,
-  FaCss3,
-  FaJs,
-  FaReact,
-  FaFigma,
-  FaNodeJs,
-  FaGitAlt,
-} from "react-icons/fa";
-import { SiMui, SiStorybook, SiNextdotjs, SiReactquery } from "react-icons/si";
-import { BiLogoTypescript } from "react-icons/bi";
+
+import { FunctionComponent } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { START_YEAR_OF_MY_CAREER } from "@/shared/constants";
+import { CheckCircle2, GraduationCap, Sparkles } from "lucide-react";
 
-type Experience = {
-  icon: string;
-  title: string;
-  description: string;
-  items: { company: string; position: string; duration: string }[];
+type ExperienceItem = {
+  id: string;
+  company: string;
+  position: string;
+  duration: string;
+  highlights: string[];
+  stack: string[];
 };
 
-type Education = {
-  icon: string;
-  title: string;
-  description: string;
-  items: { institution: string; course: string; duration: string }[];
+type EducationItem = {
+  id: string;
+  institution: string;
+  course: string;
+  duration: string;
 };
 
-type Skills = {
+type SkillCategory = {
+  id: string;
   title: string;
-  description: string;
-  skillList: { icon: JSX.Element; name: string }[];
+  items: string[];
 };
 
-type About = {
-  title: string;
-  description: string;
-  info: { fieldName: string; fieldValue: string }[];
-};
+const ADDITIONAL_TRAININGS = [
+  "Matt Pocock — Advanced React with TypeScript (2024)",
+  "Matt Pocock — Professional TypeScript Training (2023)",
+  "devstyle.pl — Architektura Na Froncie (2022)",
+  "Academind — Next.js & React (2023)",
+];
 
 const Resume: FunctionComponent = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
   const t = useTranslations("Resume");
   const tAll = useTranslations();
+  const years = new Date().getFullYear() - START_YEAR_OF_MY_CAREER;
 
-  const experience: Experience = {
-    icon: "/assets/resume/badge.svg",
-    title: t("my-experience"),
-    description: t("my-experience-desc"),
-    items: [
-      {
-        company: "Fabrity",
-        duration: `2023 - ${tAll("General.present").toLowerCase()}`,
-        position: "Senior React Developer",
-      },
-      {
-        company: "BytesPack",
-        duration: "2021 - 2023",
-        position: "React Developer",
-      },
-      {
-        company: "LionHead",
-        duration: "2019 - 2021",
-        position: "Freelance Web Developer",
-      },
-    ],
-  };
+  const experienceItems: ExperienceItem[] = [
+    {
+      id: "fabrity",
+      company: "Fabrity",
+      position: "Senior React Developer",
+      duration: `05.2023 – ${tAll("General.present")}`,
+      highlights: [
+        t("exp-fabrity-1"),
+        t("exp-fabrity-2"),
+        t("exp-fabrity-3"),
+        t("exp-fabrity-4"),
+        t("exp-fabrity-5"),
+      ],
+      stack: [
+        "React",
+        "TypeScript",
+        "Fluent UI",
+        "Redux",
+        "TanStack Query",
+        "React Context",
+        "SharePoint",
+      ],
+    },
+    {
+      id: "bytespack",
+      company: "Bytespack",
+      position: "React Developer",
+      duration: "02.2021 – 04.2023",
+      highlights: [
+        t("exp-bytespack-1"),
+        t("exp-bytespack-2"),
+        t("exp-bytespack-3"),
+        t("exp-bytespack-4"),
+      ],
+      stack: [
+        "React",
+        "TypeScript",
+        "Redux Toolkit",
+        "TanStack Query",
+        "Material UI",
+        "DevExtreme",
+        "Storybook",
+        "Jest",
+        "React Testing Library",
+      ],
+    },
+    {
+      id: "lionhead",
+      company: "Lion Head Studio",
+      position: "Frontend Developer",
+      duration: "07.2019 – 01.2021",
+      highlights: [
+        t("exp-lionhead-1"),
+        t("exp-lionhead-2"),
+        t("exp-lionhead-3"),
+      ],
+      stack: ["React", "Vue.js", "JavaScript", "SCSS", "WordPress"],
+    },
+  ];
 
-  const education: Education = {
-    icon: "/assets/resume/cap.svg",
-    title: t("my-education"),
-    description: t("my-education-desc"),
-    items: [
-      {
-        institution: "Matt Pocock",
-        course: "Advanced React with TypeScript",
-        duration: "2024",
-      },
-      {
-        institution: "Matt Pocock",
-        course: "Professional TypeScript Training",
-        duration: "2023",
-      },
-      {
-        institution: "Academind",
-        course: "Next.js 15 & React",
-        duration: "2023",
-      },
-      {
-        institution: "devstyle.pl",
-        course: "Architektura Na Froncie",
-        duration: "2022",
-      },
-      {
-        institution: "Academind",
-        course: "React - The Complete Guide",
-        duration: "2021",
-      },
-      {
-        institution: "Coders lab",
-        course: "JavaScript Developer: React",
-        duration: "2019",
-      },
-      {
-        institution: t("warsaw-university-of-technology"),
-        course: t("civil-engineer"),
-        duration: "2013 - 2018",
-      },
-    ],
-  };
+  const educationItems: EducationItem[] = [
+    {
+      id: "aideas",
+      institution: "AIDEAS",
+      course: t("aideas-course"),
+      duration: "2025",
+    },
+    {
+      id: "coderslab",
+      institution: "Coders Lab",
+      course: t("coderslab-course"),
+      duration: "2019",
+    },
+    {
+      id: "pw",
+      institution: t("warsaw-university-of-technology"),
+      course: t("civil-engineer"),
+      duration: "2013 – 2018",
+    },
+  ];
 
-  const skills: Skills = {
-    title: t("my-skills"),
-    description: t("my-skills-desc"),
-    skillList: [
-      {
-        icon: <FaHtml5 />,
-        name: "html 5",
-      },
-      {
-        icon: <FaCss3 />,
-        name: "css 3",
-      },
-      {
-        icon: <FaJs />,
-        name: "javascript",
-      },
-      {
-        icon: <FaReact />,
-        name: "react.js",
-      },
-      {
-        icon: <SiNextdotjs />,
-        name: "next.js",
-      },
-      {
-        icon: <BiLogoTypescript />,
-        name: "typescript",
-      },
-      {
-        icon: <SiMui />,
-        name: "MUI",
-      },
-      {
-        icon: <FaNodeJs />,
-        name: "node.js",
-      },
-      {
-        icon: <SiReactquery />,
-        name: "tanstack query",
-      },
-      {
-        icon: <SiStorybook />,
-        name: "storybook",
-      },
-      {
-        icon: <FaGitAlt />,
-        name: "git",
-      },
-      {
-        icon: <FaFigma />,
-        name: "figma",
-      },
-    ],
-  };
+  const skillCategories: SkillCategory[] = [
+    {
+      id: "frontend",
+      title: t("skill-cat-frontend"),
+      items: [
+        "React",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "Next.js",
+        "HTML5",
+        "CSS3 / SCSS",
+      ],
+    },
+    {
+      id: "state",
+      title: t("skill-cat-state"),
+      items: ["TanStack Query", "Redux Toolkit", "React Context", "Axios"],
+    },
+    {
+      id: "ui",
+      title: t("skill-cat-ui"),
+      items: [
+        "Material UI",
+        "Fluent UI",
+        "Tailwind CSS",
+        "Styled Components",
+        "DevExtreme",
+        "Storybook",
+        "Bootstrap",
+      ],
+    },
+    {
+      id: "testing",
+      title: t("skill-cat-testing"),
+      items: ["Jest", "React Testing Library", "Cypress", "Enzyme"],
+    },
+    {
+      id: "backend",
+      title: t("skill-cat-backend"),
+      items: [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Firebase",
+        "React Hook Form",
+        "Formik",
+        "Yup",
+      ],
+    },
+    {
+      id: "tools",
+      title: t("skill-cat-tools"),
+      items: [
+        "Git",
+        "GitHub",
+        "BitBucket",
+        "Azure DevOps",
+        "Jira",
+        "Figma",
+        "Claude AI",
+        "GitHub Copilot",
+      ],
+    },
+  ];
 
-  const about: About = {
-    title: t("about-me"),
-    description: t("about-me-desc"),
-    info: [
-      {
-        fieldName: t("name"),
-        fieldValue: "Krystian Wasilewski",
-      },
-      {
-        fieldName: t("phone"),
-        fieldValue: "(+48) 889 487 298",
-      },
-      {
-        fieldName: t("experience"),
-        fieldValue: t("experience-value", {
-          years: new Date().getFullYear() - START_YEAR_OF_MY_CAREER,
-        }),
-      },
-      {
-        fieldName: t("email"),
-        fieldValue: "krystian.wasilewski@o2.pl",
-      },
-      {
-        fieldName: t("nationality"),
-        fieldValue: t("nationality-value"),
-      },
-      {
-        fieldName: t("languages"),
-        fieldValue: t("languages-value"),
-      },
-    ],
-  };
-
-  useEffect(() => {
-    // Detect if the user is on a mobile device
-    setIsMobile(/Mobi|Android/i.test(navigator.userAgent));
-  }, []);
+  const aboutInfo = [
+    { id: "name", fieldName: t("name"), fieldValue: "Krystian Wasilewski" },
+    {
+      id: "experience",
+      fieldName: t("experience"),
+      fieldValue: t("experience-value", { years }),
+    },
+    { id: "location", fieldName: t("location"), fieldValue: t("location-value") },
+    {
+      id: "availability",
+      fieldName: t("availability"),
+      fieldValue: t("availability-value"),
+    },
+    { id: "email", fieldName: t("email"), fieldValue: "krystian.wasilewski@o2.pl" },
+    { id: "phone", fieldName: t("phone"), fieldValue: "(+48) 889 487 298" },
+    {
+      id: "languages",
+      fieldName: t("languages"),
+      fieldValue: t("languages-value"),
+    },
+  ];
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
-      }}
-      className="min-h-[80vh] flex items-center justify-center py-12 xl:py-0"
-    >
+    <section className="py-10 xl:py-14">
       <div className="container mx-auto">
         <Tabs
           defaultValue="experience"
-          className="flex flex-col xl:flex-row gap-[60px]"
+          className="flex flex-col xl:flex-row gap-10 xl:gap-14"
         >
-          <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6">
+          <TabsList className="flex flex-col w-full xl:max-w-[300px] mx-auto xl:mx-0 gap-4 shrink-0 self-start">
             <TabsTrigger value="experience">{t("experience")}</TabsTrigger>
-            <TabsTrigger value="education">{t("education")}</TabsTrigger>
             <TabsTrigger value="skills">{t("skills")}</TabsTrigger>
+            <TabsTrigger value="education">{t("education")}</TabsTrigger>
             <TabsTrigger value="about">{t("about-me")}</TabsTrigger>
           </TabsList>
 
-          <div className="min-h-[70vh] w-full">
-            <TabsContent value="experience" className="w-full">
-              <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                <h3 className="text-4xl font-bold">{experience.title}</h3>
-                <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                  {experience.description}
-                </p>
-                <ScrollArea className="h-[400px]">
-                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
-                    {experience.items.map((item, index) => (
-                      <li
-                        key={index}
-                        className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
-                      >
-                        <span className="text-accent">{item.duration}</span>
-                        <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
-                          {item.position}
-                        </h3>
-                        <div className="flex items-center gap-3">
-                          {/* dot */}
-                          <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-                          <span className="text-white/60">{item.company}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </ScrollArea>
-              </div>
-            </TabsContent>
-            <TabsContent value="education" className="w-full">
-              {/* TODO: make this div a generic component. For experience and education its the same */}
-              <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                <h3 className="text-4xl font-bold">{education.title}</h3>
-                <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                  {education.description}
-                </p>
-                <ScrollArea className="h-[400px]">
-                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
-                    {education.items.map((item, index) => (
-                      <li
-                        key={index}
-                        className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
-                      >
-                        <span className="text-accent">{item.duration}</span>
-                        <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
-                          {item.course}
-                        </h3>
-                        <div className="flex items-center gap-3">
-                          {/* dot */}
-                          <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-                          <span className="text-white/60">
-                            {item.institution}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </ScrollArea>
-              </div>
-            </TabsContent>
-            <TabsContent value="skills" className="w-full h-full">
-              <div className="flex flex-col gap-[30px]">
-                <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                  <h3 className="text-4xl font-bold">{skills.title}</h3>
-                  <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                    {skills.description}
+          <div className="min-h-[65vh] w-full">
+            {/* Experience */}
+            <TabsContent value="experience" className="w-full mt-0">
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-3xl xl:text-4xl font-bold">
+                    {t("my-experience")}
+                  </h1>
+                  <p className="max-w-2xl text-white/70 text-sm leading-relaxed">
+                    {t("my-experience-desc", { years })}
                   </p>
                 </div>
-                <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 xl:gap-[30px]">
-                  {skills.skillList.map((skill, index) => (
-                    <li key={index}>
-                      <TooltipProvider delayDuration={100}>
-                        <Tooltip>
-                          <TooltipTrigger
-                            onClick={(e) => {
-                              if (isMobile) {
-                                e.preventDefault();
-                              }
-                            }}
-                            className="w-full h-[150px] bg-[#232329] rounded-xl flex justify-center items-center group"
+
+                <div className="flex flex-col gap-6">
+                  {experienceItems.map((item) => (
+                    <article
+                      key={item.id}
+                      className="bg-[#232329] border border-white/10 rounded-2xl p-6 xl:p-7 flex flex-col gap-4"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <span className="text-xs uppercase tracking-wider text-accent font-medium">
+                            {item.duration}
+                          </span>
+                          <h2 className="text-xl xl:text-2xl font-bold text-white mt-0.5">
+                            {item.position}
+                          </h2>
+                        </div>
+                        <span className="inline-flex items-center gap-2 text-sm font-medium text-white/80 bg-primary px-3.5 py-1.5 rounded-full border border-white/10 self-start sm:self-center">
+                          <span className="w-2 h-2 rounded-full bg-accent" />
+                          {item.company}
+                        </span>
+                      </div>
+
+                      <ul className="flex flex-col gap-2.5 text-sm text-white/80 leading-relaxed">
+                        {item.highlights.map((bullet, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5">
+                            <CheckCircle2
+                              className="w-4 h-4 text-accent shrink-0 mt-1"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+                        {item.stack.map((tech) => (
+                          <li
+                            key={tech}
+                            className="text-xs px-2.5 py-1 rounded-md bg-primary border border-white/10 text-accent/90"
                           >
-                            <div className="text-6xl group-hover:text-accent transition-all duration-300">
-                              {skill.icon}
-                            </div>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            <span className="capitalize">{skill.name}</span>
-                          </TooltipContent>
-                        </Tooltip>
-                      </TooltipProvider>
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Skills */}
+            <TabsContent value="skills" className="w-full mt-0">
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-3xl xl:text-4xl font-bold">
+                    {t("my-skills")}
+                  </h1>
+                  <p className="max-w-2xl text-white/70 text-sm leading-relaxed">
+                    {t("my-skills-desc")}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {skillCategories.map((category) => (
+                    <div
+                      key={category.id}
+                      className="bg-[#232329] border border-white/10 rounded-2xl p-6 flex flex-col gap-4"
+                    >
+                      <h2 className="text-base font-semibold text-accent">
+                        {category.title}
+                      </h2>
+                      <ul className="flex flex-wrap gap-2">
+                        {category.items.map((skill) => (
+                          <li
+                            key={skill}
+                            className="text-sm px-3 py-1.5 rounded-lg bg-primary border border-white/10 text-white/90 hover:border-accent/50 transition-colors"
+                          >
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Education */}
+            <TabsContent value="education" className="w-full mt-0">
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-3xl xl:text-4xl font-bold">
+                    {t("my-education")}
+                  </h1>
+                  <p className="max-w-2xl text-white/70 text-sm leading-relaxed">
+                    {t("my-education-desc")}
+                  </p>
+                </div>
+
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {educationItems.map((item) => (
+                    <li
+                      key={item.id}
+                      className="bg-[#232329] border border-white/10 rounded-2xl p-6 flex flex-col gap-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-accent font-medium">
+                          {item.duration}
+                        </span>
+                        <GraduationCap
+                          className="w-5 h-5 text-white/40"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <h2 className="text-lg font-bold text-white leading-snug">
+                        {item.course}
+                      </h2>
+                      <div className="flex items-center gap-2 mt-auto pt-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                        <span className="text-sm text-white/65">
+                          {item.institution}
+                        </span>
+                      </div>
                     </li>
                   ))}
                 </ul>
+
+                <div className="bg-[#232329] border border-white/10 rounded-2xl p-6 flex flex-col gap-4">
+                  <div className="flex items-center gap-2 text-accent">
+                    <Sparkles className="w-4 h-4" aria-hidden="true" />
+                    <h2 className="text-base font-semibold">
+                      {t("additional-courses")}
+                    </h2>
+                  </div>
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-white/80">
+                    {ADDITIONAL_TRAININGS.map((training) => (
+                      <li
+                        key={training}
+                        className="px-3.5 py-2.5 rounded-lg bg-primary border border-white/10"
+                      >
+                        {training}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </TabsContent>
-            <TabsContent
-              value="about"
-              className="w-full text-center xl:text-left"
-            >
-              <div className="flex flex-col gap-[30px]">
-                <h3 className="text-4xl font-bold">{about.title}</h3>
-                <h3 className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                  {about.description}
-                </h3>
-                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-y-6 max-w-[620px] mx-auto xl:mx-0">
-                  {about.info.map((item, index) => (
+
+            {/* About */}
+            <TabsContent value="about" className="w-full mt-0">
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                  <h1 className="text-3xl xl:text-4xl font-bold">
+                    {t("about-me")}
+                  </h1>
+                  <p className="max-w-2xl text-white/75 text-sm leading-relaxed">
+                    {t("about-me-desc")}
+                  </p>
+                </div>
+
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {aboutInfo.map((item) => (
                     <li
-                      key={index}
-                      className="flex items-center justify-center xl:justify-start gap-4"
+                      key={item.id}
+                      className="bg-[#232329] border border-white/10 rounded-xl px-5 py-4 flex flex-col gap-1"
                     >
-                      <span className="text-white/60">{item.fieldName}</span>
-                      <span className="text-xl">{item.fieldValue}</span>
+                      <span className="text-xs uppercase tracking-wider text-white/50">
+                        {item.fieldName}
+                      </span>
+                      <span className="text-base font-medium text-white">
+                        {item.fieldValue}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -355,7 +414,7 @@ const Resume: FunctionComponent = () => {
           </div>
         </Tabs>
       </div>
-    </motion.div>
+    </section>
   );
 };
 

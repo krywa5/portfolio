@@ -6,6 +6,7 @@ import { FunctionComponent } from "react";
 import CountUp from "react-countup";
 
 type Stat = {
+  id: string;
   num: number;
   text: string;
   suffix?: string;
@@ -16,47 +17,47 @@ const Stats: FunctionComponent = () => {
 
   const stats: Stat[] = [
     {
+      id: "years",
       num: new Date().getFullYear() - START_YEAR_OF_MY_CAREER,
+      suffix: "+",
       text: t("years-of-experience"),
     },
     {
-      num: 12,
-      text: t("projects-completed"),
+      id: "domains",
+      num: 3,
+      text: t("enterprise-domains"),
     },
     {
-      num: 10,
-      text: t("technologies-mastered"),
-    },
-    {
-      num: 500,
+      id: "tools",
+      num: 18,
       suffix: "+",
-      text: t("code-commits"),
+      text: t("ecosystem-tools"),
+    },
+    {
+      id: "100-satisfaction",
+      num: 100,
+      suffix: "%",
+      text: t("100-satisfaction"),
     },
   ];
 
   return (
-    <section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
+    <section className="pt-4 pb-12 xl:pt-0 xl:pb-8">
       <div className="container mx-auto">
-        <div className="flex flex-wrap gap-6 max-w-[80vw] mx-auto xl:max-w-none">
-          {stats.map((item, index) => (
+        <div className="flex flex-wrap lg:flex-nowrap gap-4">
+          {stats.map((item) => (
             <div
-              className="flex-1 flex gap-4 items-center justify-center xl:justify-start"
-              key={index}
+              className="flex-auto min-w-full sm:min-w-[240px] lg:min-w-0 flex gap-3 items-center justify-center sm:justify-start bg-[#232329]/60 border border-white/5 rounded-xl px-4 py-4"
+              key={item.id}
             >
               <CountUp
                 end={item.num}
                 suffix={item.suffix}
-                duration={5}
-                delay={2}
-                className="text-4xl xl:text-6xl font-extrabold"
+                duration={1.6}
+                delay={0.1}
+                className="text-3xl xl:text-4xl font-extrabold text-accent shrink-0"
               />
-              <span
-                className={`${
-                  item.text.length < 15
-                    ? "sm:max-w-[100px]"
-                    : "sm:max-w-[150px]"
-                } leading-snug text-white/80`}
-              >
+              <span className="min-w-0 leading-snug text-xs xl:text-sm text-white/80">
                 {item.text}
               </span>
             </div>
