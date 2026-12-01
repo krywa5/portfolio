@@ -17,6 +17,10 @@ export const navLinks: NavLink[] = [
     path: "/resume",
   },
   {
+    name: "blog",
+    path: "/blog",
+  },
+  {
     name: "showroom",
     path: "/showroom",
   },

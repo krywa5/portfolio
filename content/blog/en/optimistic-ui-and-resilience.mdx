@@ -1,0 +1,34 @@
+---
+title: "Optimistic UI and Automatic Rollback: Building Resilient Interfaces"
+description: "How to design instant optimistic mutations, safe rollback snapshots on network errors, and immutable Undo/Redo history in React."
+date: "2026-10-05"
+tags: ["React", "UX", "State Management"]
+featured: false
+---
+
+## Why 600ms Feels Sluggish
+
+In operational dashboards (such as logistics or dispatch tools), users perform dozens of micro-actions every minute. Locking the UI behind a spinner on every click destroys flow.
+
+## The Optimistic Mutation Lifecycle
+
+A resilient optimistic flow always follows three explicit phases:
+
+1. **Snapshot & Instant Apply** — capture the previous state and update the UI in 0ms with a subtle `pending` indicator.
+2. **Server Confirmation** — clear the `pending` flag (and swap any temporary client ID for the persisted server ID).
+3. **Automatic Rollback** — if the request fails, restore the exact prior snapshot and surface a retryable error message.
+
+```ts
+try {
+  await mutateShipmentStatus(id, nextStatus);
+  markConfirmed(id);
+} catch (error) {
+  rollbackStatus(id, previousStatus, error.message);
+}
+```
+
+## Pairing with Undo / Redo
+
+By stripping transient UI flags (`pending`, `error`) before pushing snapshots into an immutable `past / present / future` reducer, adding `Ctrl+Z` / `Ctrl+Y` time-travel becomes straightforward and bug-free.
+
+> Want to test this live with a latency slider and error injector? Try the third tab in my **Showroom**.

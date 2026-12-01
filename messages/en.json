@@ -232,10 +232,32 @@
     "email-thanks": "Thank you for reaching out. I will respond as soon as possible.",
     "email-error": "Something went wrong while sending your message. Please try again or email me directly."
   },
+  "Blog": {
+    "eyebrow": "Engineering Blog",
+    "title": "Notes on Frontend Engineering",
+    "subtitle": "Practical articles on React, TypeScript, state management, and modern web architecture.",
+    "search-placeholder": "Search by title or description...",
+    "clear-search": "Clear search",
+    "all-tags": "All",
+    "results-count": "{count} of {total}",
+    "featured-badge": "Featured post",
+    "reading-time": "{minutes} min read",
+    "read-article": "Read article",
+    "read-more": "Read",
+    "empty-title": "No matching articles",
+    "empty-desc": "Try a different keyword or reset the selected tags.",
+    "reset-filters": "Reset filters",
+    "back-to-blog": "Back to all articles",
+    "toc-title": "On this page",
+    "copy-code": "Copy",
+    "copied-code": "Copied",
+    "fallback-locale-badge": "{lang} version"
+  },
   "Nav": {
     "home": "Home",
     "expertise": "Expertise",
     "resume": "Resume",
+    "blog": "Blog",
     "showroom": "Showroom",
     "contact": "Contact"
   },

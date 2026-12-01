@@ -1,0 +1,38 @@
+---
+title: "Scalable Frontend Architecture with React and TypeScript"
+description: "Practical guidelines for domain boundaries, clean API-to-UI type contracts, and composable components in long-lived enterprise React codebases."
+date: "2026-10-29"
+tags: ["Architecture", "React", "TypeScript"]
+featured: false
+---
+
+## The Real Cost of Scale
+
+Once a frontend codebase grows from 10 to 200 screens, the bottleneck is no longer writing new code — it is **understanding dependencies**. Generic `utils.ts` files balloon, and UI components become tightly coupled to raw HTTP payloads.
+
+## Three Boundaries That Keep Codebases Clean
+
+### 1. Separate API Contracts from Domain Models
+
+Avoid leaking raw backend shapes (`snake_case`, deeply nested nullable fields) directly into UI components. A single mapper at the data boundary isolates the entire app from backend schema changes:
+
+```ts
+export type Shipment = {
+  id: string;
+  route: string;
+  weightKg: number;
+  status: "queued" | "transit" | "customs" | "delivered";
+};
+```
+
+### 2. Co-location Over Global Buckets
+
+Keep feature components, queries, domain helpers, and tests co-located. Reserve `components/ui/` strictly for domain-agnostic UI primitives.
+
+### 3. Composition Over Prop Explosion
+
+Instead of components accepting 18 boolean flags (`isCompact`, `hasFooter`, `showBackButton`), prefer composition (`children`, slots, Radix `asChild`). Composable APIs stay extensible without breaking callers.
+
+## Summary
+
+Great frontend architecture isn't about adding layers of abstraction — it's about making the right place for every new feature obvious within minutes.

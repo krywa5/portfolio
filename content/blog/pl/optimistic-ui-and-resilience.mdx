@@ -1,0 +1,34 @@
+---
+title: "Optimistic UI i automatyczny rollback — interfejsy odporne na błędy sieci"
+description: "Jak projektować natychmiastowe aktualizacje interfejsu, bezpieczne wycofywanie stanu po błędzie serwera oraz historię Undo/Redo w React."
+date: "2026-10-05"
+tags: ["React", "UX", "State Management"]
+featured: false
+---
+
+## Dlaczego 600 ms opóźnienia czuć jak wieczność
+
+W aplikacjach operacyjnych (np. systemach logistycznych czy tablicach zadań) użytkownik wykonuje dziesiątki mikro-akcji na minutę. Jeśli każde kliknięcie blokuje interfejs spinnerem do czasu odpowiedzi serwera, praca staje się frustrująca.
+
+## Cykl optymistycznej mutacji
+
+Dobrze zaprojektowane Optimistic UI zawsze przechodzi przez trzy przewidywalne fazy:
+
+1. **Snapshot & natychmiastowa aktualizacja** — zapisujemy poprzedni stan i od razu aktualizujemy UI z subtelnym oznaczeniem `pending`.
+2. **Potwierdzenie z serwera** — zdejmujemy flagę `pending` (i np. podmieniamy tymczasowe ID na właściwe ID z backendu).
+3. **Automatyczny rollback** — w razie błędu `5xx` lub utraty sieci przywracamy dokładnie poprzedni snapshot i dajemy użytkownikowi przycisk `Ponów`.
+
+```ts
+try {
+  await mutateShipmentStatus(id, nextStatus);
+  markConfirmed(id);
+} catch (error) {
+  rollbackStatus(id, previousStatus, error.message);
+}
+```
+
+## Połączenie z Undo / Redo
+
+Gdy przechowujemy czyste snapshoty (bez tymczasowych flag `pending` i `error`) w niemutowalnym reducerze `past / present / future`, dodanie skrótów `Ctrl+Z` i `Ctrl+Y` staje się naturalnym rozszerzeniem architektury stanu.
+
+> Chcesz zobaczyć ten mechanizm na żywo z symulatorem opóźnień i błędów? Sprawdź trzecią zakładkę w moim **Showroomie**.

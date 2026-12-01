@@ -232,10 +232,32 @@
     "email-thanks": "Dziękuję za kontakt. Odpowiem najszybciej jak to możliwe.",
     "email-error": "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz bezpośrednio na email."
   },
+  "Blog": {
+    "eyebrow": "Blog techniczny",
+    "title": "Notatki z inżynierii frontendowej",
+    "subtitle": "Praktyczne artykuły o React, TypeScript, zarządzaniu stanem i architekturze aplikacji webowych.",
+    "search-placeholder": "Szukaj po tytule lub opisie...",
+    "clear-search": "Wyczyść wyszukiwanie",
+    "all-tags": "Wszystkie",
+    "results-count": "{count} z {total}",
+    "featured-badge": "Wyróżniony wpis",
+    "reading-time": "{minutes} min czytania",
+    "read-article": "Czytaj artykuł",
+    "read-more": "Czytaj",
+    "empty-title": "Brak pasujących artykułów",
+    "empty-desc": "Spróbuj wpisać inną frazę albo zresetuj wybrane tagi.",
+    "reset-filters": "Wyczyść filtry",
+    "back-to-blog": "Wróć do listy artykułów",
+    "toc-title": "Spis treści",
+    "copy-code": "Kopiuj",
+    "copied-code": "Skopiowano",
+    "fallback-locale-badge": "Wersja {lang}"
+  },
   "Nav": {
     "home": "Start",
     "expertise": "Specjalizacje",
     "resume": "Doświadczenie",
+    "blog": "Blog",
     "showroom": "Showroom",
     "contact": "Kontakt"
   },

@@ -1,0 +1,38 @@
+---
+title: "Skalowalna architektura frontendowa w React i TypeScript"
+description: "Praktyczne zasady dzielenia kodu na warstwy domenowe, projektowania kontraktów typów oraz utrzymywania czystych komponentów w dużych aplikacjach enterprise."
+date: "2026-10-29"
+tags: ["Architektura", "React", "TypeScript"]
+featured: false
+---
+
+## Problem rosnącej bazy kodu
+
+Gdy aplikacja frontendowa rośnie z 10 do 200 widoków, największym kosztem przestaje być pisanie nowych funkcji — staje się nim **zrozumienie zależności** między istniejącymi modułami. Pliki typu `utils.ts` puchną do tysięcy linii, a komponenty mieszają logikę biznesową z wywołaniami HTTP i stylowaniem.
+
+## Trzy granice, które trzymają projekt w ryzach
+
+### 1. Oddzielenie modelu API od modelu UI
+
+Nie propaguj surowych struktur backendowych (`snake_case`, zagnieżdżone pola opcjonalne) w głąb drzewa komponentów. Jedna funkcja mapująca na wejściu chroni całą aplikację przed zmianami kontraktu API:
+
+```ts
+export type Shipment = {
+  id: string;
+  route: string;
+  weightKg: number;
+  status: "queued" | "transit" | "customs" | "delivered";
+};
+```
+
+### 2. Kolokacja zamiast globalnych worków
+
+Trzymaj komponent, jego typy, testy i dedykowane hooki blisko domeny, której dotyczą. Do katalogu `shared/` lub `components/ui/` trafiają wyłącznie prymitywy niezależne od logiki biznesowej.
+
+### 3. Kompozycja zamiast rozbudowanych propsów
+
+Zamiast komponentu z 18 flagami boolean (`isCompact`, `hasFooter`, `showBackButton`), wykorzystuj kompozycję (`children`, sloty, `asChild` z Radix UI). Taki kod łatwiej testować i rozszerzać bez łamania istniejących użyć.
+
+## Podsumowanie
+
+Dobra architektura frontendowa nie polega na mnożeniu abstrakcji — polega na tym, by nowy developer w zespole po 5 minutach wiedział, gdzie dodać nową funkcję i gdzie szukać błędu.

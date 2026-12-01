@@ -1,0 +1,56 @@
+---
+title: "TanStack Query Over useEffect: Managing Server State Cleanly in React"
+description: "Why manual fetching in useEffect leads to race conditions and duplicated state logic, and how typed queryOptions and caching in TanStack Query v5 solve it."
+date: "2026-11-18"
+tags: ["React", "TanStack Query", "TypeScript"]
+featured: true
+---
+
+## Why useEffect Falls Short
+
+In production React applications, state naturally splits into **client state** (open modals, active filters, UI preferences) and **server state** (remote API data that is asynchronous, shared, and can go stale at any moment).
+
+Managing server state with `useState` + `useEffect` quickly forces you to re-implement:
+
+- `AbortController` cleanup to prevent race conditions during rapid navigation,
+- request deduplication across sibling components,
+- caching, retries, and background revalidation.
+
+## Typed queryOptions in TanStack Query v5
+
+A clean senior-level pattern in v5 is extracting a query key factory and reusable `queryOptions` into a dedicated module. Every call site (`useQuery`, `getQueryData`, `prefetchQuery`) automatically inherits full type safety.
+
+```ts
+import { queryOptions } from "@tanstack/react-query";
+
+export const pokemonQueryKeys = {
+  all: ["pokemon"] as const,
+  detail: (id: number) => [...pokemonQueryKeys.all, "detail", id] as const,
+};
+
+export const pokemonDetailsQueryOptions = (id: number) =>
+  queryOptions({
+    queryKey: pokemonQueryKeys.detail(id),
+    queryFn: ({ signal }) => fetchPokemonDetails(id, signal),
+    staleTime: Infinity,
+  });
+```
+
+### Automatic Request Cancellation
+
+Notice the `{ signal }` argument passed into `queryFn`. TanStack Query wires up an `AbortSignal` automatically, cancelling stale in-flight requests whenever a query key changes or a component unmounts.
+
+## Cache-Aware Debouncing
+
+In keyboard-navigated trees and tables, debouncing prevents API flooding while scrolling quickly — but cached items should still render in **0ms**:
+
+```ts
+if (queryClient.getQueryData(pokemonQueryKeys.detail(id))) {
+  setDebouncedId(id); // instant cache hit
+  return;
+}
+```
+
+## Key Takeaways
+
+Adopting TanStack Query shrinks component boilerplate, removes subtle async race conditions, and gives users instant UI feedback when revisiting previously fetched entities.

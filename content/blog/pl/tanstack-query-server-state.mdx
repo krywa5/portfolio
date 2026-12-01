@@ -1,0 +1,56 @@
+---
+title: "TanStack Query zamiast useEffect — jak czysto zarządzać stanem serwera w React"
+description: "Dlaczego ręczne fetchowanie danych w useEffect prowadzi do wyścigów zapytań i duplikacji logiki oraz jak queryOptions i cache w TanStack Query rozwiązują te problemy."
+date: "2026-11-18"
+tags: ["React", "TanStack Query", "TypeScript"]
+featured: true
+---
+
+## Dlaczego useEffect nie wystarcza
+
+W większości aplikacji biznesowych „stan” dzielimy na dwie zupełnie różne kategorie: **stan klienta** (otwarty modal, filtr w formularzu, motyw) oraz **stan serwera** (dane z API, które są asynchroniczne, współdzielone i mogą stać się nieaktualne w każdej chwili).
+
+Gdy próbujemy trzymać stan serwera w zwykłym `useState` + `useEffect`, szybko musimy ręcznie dopisywać:
+
+- obsługę `AbortController`, aby uniknąć race conditions przy szybkim przełączaniu widoków,
+- deduplikację równoległych zapytań do tego samego endpointu,
+- cache, ponawianie przy błędzie (`retry`) i odświeżanie w tle.
+
+## Typowane queryOptions w TanStack Query v5
+
+W wersji v5 jednym z najczystszych wzorców jest wydzielenie fabryki kluczy oraz `queryOptions` do osobnego modułu. Dzięki temu zarówno `useQuery`, jak i `queryClient.getQueryData` czy `prefetchQuery` współdzielą dokładnie te same typy.
+
+```ts
+import { queryOptions } from "@tanstack/react-query";
+
+export const pokemonQueryKeys = {
+  all: ["pokemon"] as const,
+  detail: (id: number) => [...pokemonQueryKeys.all, "detail", id] as const,
+};
+
+export const pokemonDetailsQueryOptions = (id: number) =>
+  queryOptions({
+    queryKey: pokemonQueryKeys.detail(id),
+    queryFn: ({ signal }) => fetchPokemonDetails(id, signal),
+    staleTime: Infinity,
+  });
+```
+
+### Automatyczne anulowanie nieaktualnych zapytań
+
+Zauważ parametr `{ signal }` przekazany do `queryFn`. TanStack Query automatycznie podłącza `AbortSignal` — jeśli użytkownik zmieni zakładkę albo przeskoczy na inny element przed zakończeniem poprzedniego requestu, przeglądarka anuluje nieaktualne żądanie.
+
+## Inteligentny debounce połączony z cache
+
+W interaktywnych listach (np. drzewie danych z nawigacją klawiaturą) chcemy uniknąć spamowania API przy szybkim przewijaniu strzałkami, ale jednocześnie **nie chcemy opóźniać** elementów, które już mamy w cache:
+
+```ts
+if (queryClient.getQueryData(pokemonQueryKeys.detail(id))) {
+  setDebouncedId(id); // 0ms — natychmiast z cache
+  return;
+}
+```
+
+## Podsumowanie
+
+Przeniesienie zapytań do TanStack Query skraca kod komponentów, eliminuje błędy synchronizacji i sprawia, że aplikacja reaguje natychmiastowo przy powrocie do wcześniej odwiedzonych danych.
