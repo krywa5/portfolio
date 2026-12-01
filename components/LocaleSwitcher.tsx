@@ -19,7 +19,9 @@ const LocaleSwitcher: FunctionComponent<LocaleSwitcherProps> = ({
 
   return (
     <div className={className}>
-      <ul className={`relative flex items-center gap-${isMobile ? "8" : "4"}`}>
+      <ul
+        className={`relative flex items-center ${isMobile ? "gap-6" : "gap-3"}`}
+      >
         {localesArray.map((locale) => (
           <LocaleFlagButton locale={locale} key={locale} variant={variant} />
         ))}
@@ -38,30 +40,42 @@ const LocaleFlagButton: FunctionComponent<LocaleFlagButtonProps> = ({
   variant,
 }) => {
   const router = useRouter();
-  const params = useParams();
+  const params = useParams<{ locale?: string }>();
   const pathname = usePathname();
+  const currentLocale = params?.locale ?? "en";
+  const isActive = currentLocale === locale;
   const isMobile = variant === "mobile";
-  const sizeClassName = isMobile ? "w-[30px] h-[18px]" : "w-[20px] h-[12px]";
+  const sizeClassName = isMobile ? "w-[32px] h-[20px]" : "w-[22px] h-[14px]";
 
-  const handleFlagClick = (locale: Locales) => {
+  const handleFlagClick = () => {
     router.replace(
-      // @ts-expect-error -- TypeScript will validate that only known `params`
-      // are used in combination with a given `pathname`. Since the two will
-      // always match for the current route, we can skip runtime checks.
+      // @ts-expect-error -- pathname and params always match for the active route
       { pathname, params },
       { locale }
     );
   };
 
   return (
-    <li className={`${sizeClassName} relative`}>
-      <Image
-        onClick={() => handleFlagClick(locale)}
-        src={`/assets/${locale}-flag.jpg`}
-        fill
-        alt={`${locale} flag`}
-        className="cursor-pointer"
-      />
+    <li>
+      <button
+        type="button"
+        onClick={handleFlagClick}
+        aria-label={`Switch language to ${locale.toUpperCase()}`}
+        aria-pressed={isActive}
+        className={`${sizeClassName} relative block rounded-sm overflow-hidden transition-all ring-offset-2 ring-offset-primary ${
+          isActive
+            ? "ring-2 ring-accent opacity-100"
+            : "opacity-60 hover:opacity-100"
+        }`}
+      >
+        <Image
+          src={`/assets/${locale}-flag.jpg`}
+          fill
+          sizes={isMobile ? "32px" : "22px"}
+          alt=""
+          className="object-cover"
+        />
+      </button>
     </li>
   );
 };

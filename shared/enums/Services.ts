@@ -1,5 +1,6 @@
 export enum Services {
-  Frontend = "frontend",
-  Fullstack = "fullstack",
-  LogoDesign = "logo-design",
+  SeniorRole = "senior-role",
+  Architecture = "architecture",
+  FrontendDelivery = "frontend-delivery",
+  Consultation = "consultation",
 }

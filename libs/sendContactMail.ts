@@ -1,4 +1,3 @@
-"use server";
 import { ContactFormValues } from "@/shared/forms/ContactFormValues";
 import nodemailer from "nodemailer";
 
@@ -12,34 +11,23 @@ export const sendContactMail = async (data: ContactFormValues) => {
   });
 
   const mailOptions = {
-    from: data.email,
+    from: process.env.NODEMAILER_EMAIL,
+    replyTo: data.email,
     to: process.env.NODEMAILER_EMAIL,
-    subject: "Formularz kontaktowy Portfolio!",
+    subject: `Portfolio Contact: ${data.firstName} ${data.lastName}`,
     text: `
-Ktoś próbuje się z Tobą skontaktować!
+Nowa wiadomość z formularza kontaktowego Portfolio!
 
-Dane:
-      
 Imię: ${data.firstName}
 Nazwisko: ${data.lastName}
 Email: ${data.email}
-Telefon: ${data.phone}
-Serwis: ${data.service}
+Telefon: ${data.phone || "-"}
+Temat: ${data.service || "-"}
 
-Wiadomość: 
+Wiadomość:
 ${data.message}
-`,
+`.trim(),
   };
 
-  await new Promise((resolve, reject) => {
-    transporter.sendMail(mailOptions, (error, info) => {
-      if (error) {
-        reject(error);
-        throw new Error("Error while sending an email.");
-      } else {
-        console.log("Your Email Sent.");
-        resolve(info);
-      }
-    });
-  });
+  await transporter.sendMail(mailOptions);
 };

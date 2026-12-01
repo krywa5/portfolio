@@ -1,8 +1,8 @@
 "use client";
 
 import { FunctionComponent, ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
+import { usePathname } from "@/i18n/navigation";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -12,20 +12,17 @@ const PageTransition: FunctionComponent<PageTransitionProps> = ({
   children,
 }) => {
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <AnimatePresence>
-      <div key={pathname}>
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{
-            opacity: 0,
-            transition: { delay: 1, duration: 0.4, ease: "easeInOut" },
-          }}
-          className="h-screen w-screen fixed bg-primary top-0 pointer-events-none"
-        />
-        {children}
-      </div>
-    </AnimatePresence>
+    <motion.div
+      key={pathname}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
   );
 };
 

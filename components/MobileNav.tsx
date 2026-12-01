@@ -1,13 +1,14 @@
 "use client";
+
 import { FunctionComponent } from "react";
-import { usePathname } from "next/navigation";
 import {
   Sheet,
   SheetTrigger,
   SheetContent,
   SheetClose,
+  SheetTitle,
 } from "@/components/ui/sheet";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { CiMenuFries } from "react-icons/ci";
 import { navLinks } from "@/shared/navLinks";
 import LocaleSwitcher from "./LocaleSwitcher";
@@ -20,34 +21,51 @@ const MobileNav: FunctionComponent = () => {
 
   return (
     <Sheet>
-      <SheetTrigger className="flex justify-center items-center">
+      <SheetTrigger
+        className="flex justify-center items-center"
+        aria-label="Open menu"
+      >
         <CiMenuFries className="text-[32px] text-accent" />
       </SheetTrigger>
       <SheetContent className="flex flex-col">
+        <SheetTitle className="sr-only">Navigation menu</SheetTitle>
         {/* logo */}
-        <div className="mt-auto mb-auto text-center text-2xl">
-          <Link href={homePath}>
-            <SheetClose>
-              <h1 className="text-4xl font-semibold">
+        <div className="mt-16 mb-12 text-center text-2xl">
+          <SheetClose asChild>
+            <Link href={homePath}>
+              <span className="text-3xl font-semibold">
                 WWWasilewski<span className="text-accent">.</span>
-              </h1>
-            </SheetClose>
-          </Link>
+              </span>
+            </Link>
+          </SheetClose>
         </div>
         {/* nav */}
-        <nav className="flex flex-col justify-center items-center gap-8">
-          {navLinks.map((link, index) => (
-            <Link href={link.path} key={index}>
-              <SheetClose
-                className={`${
-                  link.path === pathname &&
-                  "text-accent border-b-2 border-accent"
-                } text-xl capitalize hover:text-accent transition-all`}
-              >
-                {t(link.name)}
+        <nav
+          className="flex flex-col justify-center items-center gap-7"
+          aria-label="Mobile navigation"
+        >
+          {navLinks.map((link) => {
+            const isActive =
+              link.path === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.path);
+
+            return (
+              <SheetClose asChild key={link.path}>
+                <Link
+                  href={link.path}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`${
+                    isActive
+                      ? "text-accent border-b-2 border-accent"
+                      : "text-white/90"
+                  } text-xl capitalize hover:text-accent transition-all`}
+                >
+                  {t(link.name)}
+                </Link>
               </SheetClose>
-            </Link>
-          ))}
+            );
+          })}
           <LocaleSwitcher variant="mobile" className="mt-6" />
         </nav>
       </SheetContent>
