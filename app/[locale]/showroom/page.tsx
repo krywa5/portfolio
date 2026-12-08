@@ -2,12 +2,13 @@
 
 import { FunctionComponent, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Database, Sparkles, Zap } from "lucide-react";
+import { Database, Pizza, Sparkles, Zap } from "lucide-react";
 import TreeAnalyticsDemo from "@/components/showroom/TreeAnalyticsDemo";
 import MotionLabDemo from "@/components/showroom/MotionLabDemo";
 import OptimisticQueueDemo from "@/components/showroom/OptimisticQueueDemo";
+import PizzaGalleryDemo from "@/components/showroom/PizzaGalleryDemo";
 
-type DemoKey = "tree" | "motion" | "optimistic";
+type DemoKey = "tree" | "motion" | "optimistic" | "gallery";
 
 const DEMO_TABS: {
   key: DemoKey;
@@ -33,6 +34,12 @@ const DEMO_TABS: {
     icon: <Zap className="w-4 h-4" aria-hidden="true" />,
     tags: ["Optimistic UI", "Auto-Rollback", "Undo/Redo", "AbortController"],
   },
+  {
+    key: "gallery",
+    labelKey: "tab-gallery",
+    icon: <Pizza className="w-4 h-4" aria-hidden="true" />,
+    tags: ["CSS 3D Transforms", "Spring Physics", "rAF Engine", "Depth-of-Field FX"],
+  },
 ];
 
 const ShowroomPage: FunctionComponent = () => {
@@ -57,7 +64,7 @@ const ShowroomPage: FunctionComponent = () => {
         <div
           role="tablist"
           aria-label="Showroom interactive demos"
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"
         >
           {DEMO_TABS.map((tab) => {
             const isActive = activeDemo === tab.key;
@@ -112,6 +119,7 @@ const ShowroomPage: FunctionComponent = () => {
           {activeDemo === "tree" && <TreeAnalyticsDemo />}
           {activeDemo === "motion" && <MotionLabDemo />}
           {activeDemo === "optimistic" && <OptimisticQueueDemo />}
+          {activeDemo === "gallery" && <PizzaGalleryDemo />}
         </div>
       </div>
     </section>

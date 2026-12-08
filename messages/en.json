@@ -93,10 +93,11 @@
   "Showroom": {
     "eyebrow": "Interactive Showroom",
     "title": "Frontend Engineering in Action",
-    "subtitle": "Instead of outdated static screenshots — three live, interactive mini-apps running directly in your browser. Each highlights a core Senior React Developer capability.",
+    "subtitle": "Instead of outdated static screenshots — four live, interactive mini-apps running directly in your browser. Each highlights a core Senior React Developer capability.",
     "tab-tree": "01. Pokédex — Tree & Charts",
     "tab-motion": "02. Motion Lab & Cursor",
     "tab-optimistic": "03. Optimistic UI & State",
+    "tab-gallery": "04. 3D Gallery — Pizza",
     "tree-title": "Pokédex Explorer — Data Tree + SVG Analytics",
     "tree-desc": "A virtualized tree (only visible rows hit the DOM) powered live by PokeAPI via TanStack Query: 18 types fetched in parallel, Pokémon details loaded on demand with caching, debounce, and automatic stale-request cancellation (AbortController). The analytics panel adapts to the tree level — from type distribution, through an effectiveness matrix, to a stat radar chart with side-by-side comparison.",
     "tree-search-placeholder": "Search type, name or Dex number (e.g. 25)...",
@@ -204,7 +205,13 @@
     "optimistic-log-title": "Mutation & State Inspector",
     "optimistic-log-clear": "Clear",
     "optimistic-log-empty": "Trigger any action on the board (advance stage, toggle priority, add shipment) to inspect optimistic lifecycles and automatic rollbacks.",
-    "optimistic-kb-hint": "Shortcuts: Ctrl+Z (Undo) · Ctrl+Y (Redo)"
+    "optimistic-kb-hint": "Shortcuts: Ctrl+Z (Undo) · Ctrl+Y (Redo)",
+    "gallery-title": "3D Gallery — Helix, Barrel, Ring & Sphere",
+    "gallery-desc": "An interactive pizza gallery built purely with CSS 3D transforms (no Canvas, no WebGL). A custom requestAnimationFrame engine with spring physics glides the cards between four formations, writing transforms straight to the DOM — zero React re-renders per frame. Inertial dragging, keyboard navigation and a depth-of-field (FX) effect included.",
+    "gallery-hint": "Drag to rotate · ← → spin · ↑ ↓ formation",
+    "gallery-aria": "3D pizza gallery",
+    "gallery-formation-aria": "Choose gallery formation",
+    "gallery-fx-aria": "Depth-of-field effect (FX)"
   },
   "Contact": {
     "phone": "Phone",

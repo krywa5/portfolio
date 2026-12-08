@@ -93,10 +93,11 @@
   "Showroom": {
     "eyebrow": "Interaktywny Showroom",
     "title": "Inżynieria frontendowa w praktyce",
-    "subtitle": "Zamiast statycznych screenshotów sprzed lat — trzy interaktywne mini-aplikacje działające na żywo w przeglądarce. Każda prezentuje inny filar pracy Senior React Developera.",
+    "subtitle": "Zamiast statycznych screenshotów sprzed lat — cztery interaktywne mini-aplikacje działające na żywo w przeglądarce. Każda prezentuje inny filar pracy Senior React Developera.",
     "tab-tree": "01. Pokédex — Drzewo & Wykresy",
     "tab-motion": "02. Motion Lab & Kursor",
     "tab-optimistic": "03. Optimistic UI & Stan",
+    "tab-gallery": "04. Galeria 3D — Pizza",
     "tree-title": "Pokédex Explorer — Drzewo danych + Analityka SVG",
     "tree-desc": "Wirtualizowane drzewo (renderowane są tylko widoczne wiersze) zasilane na żywo z PokeAPI przez TanStack Query: 18 typów pobieranych równolegle, szczegóły Pokémona doczytywane na żądanie z cache, debounce i automatycznym anulowaniem nieaktualnych zapytań (AbortController). Panel analityczny zmienia się w zależności od poziomu drzewa — od rozkładu typów, przez macierz skuteczności, po wykres radarowy statystyk z porównaniem dwóch Pokémonów.",
     "tree-search-placeholder": "Szukaj typu, nazwy lub numeru (np. 25)...",
@@ -204,7 +205,13 @@
     "optimistic-log-title": "Inspektor mutacji i stanu",
     "optimistic-log-clear": "Wyczyść",
     "optimistic-log-empty": "Wykonaj dowolną akcję na liście (zmiana etapu, priorytet, dodanie), aby zobaczyć cykl optymistycznej mutacji i ewentualny rollback.",
-    "optimistic-kb-hint": "Skróty: Ctrl+Z (Cofnij) · Ctrl+Y (Ponów)"
+    "optimistic-kb-hint": "Skróty: Ctrl+Z (Cofnij) · Ctrl+Y (Ponów)",
+    "gallery-title": "Galeria 3D — Helix, Barrel, Ring & Sphere",
+    "gallery-desc": "Interaktywna galeria pizz zbudowana wyłącznie na transformacjach CSS 3D (bez Canvas i WebGL). Własny silnik oparty na requestAnimationFrame i fizyce sprężyn przenosi karty płynnie między czterema formacjami, zapisując transformacje bezpośrednio do DOM — zero re-renderów Reacta na klatkę. Przeciąganie z inercją, nawigacja z klawiatury i efekt głębi ostrości (FX).",
+    "gallery-hint": "Przeciągnij, aby obrócić · ← → obrót · ↑ ↓ formacja",
+    "gallery-aria": "Galeria 3D pizz",
+    "gallery-formation-aria": "Wybierz formację galerii",
+    "gallery-fx-aria": "Efekt głębi ostrości (FX)"
   },
   "Contact": {
     "phone": "Telefon",
