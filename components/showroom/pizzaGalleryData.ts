@@ -1,6 +1,6 @@
 export type GalleryFormation = "helix" | "barrel" | "ring" | "sphere";
 
-export const GALLERY_FORMATIONS: GalleryFormation[] = ["helix", "barrel", "ring", "sphere"];
+export const GALLERY_FORMATIONS: GalleryFormation[] = ["ring", "barrel","helix",  "sphere"];
 
 export interface PizzaCardItem {
   id: string;
