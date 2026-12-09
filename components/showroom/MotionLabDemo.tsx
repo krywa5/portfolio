@@ -15,7 +15,7 @@ import {
   useMotionValue,
   useReducedMotion,
   useSpring,
-} from "framer-motion";
+} from "motion/react";
 import { useTranslations } from "next-intl";
 import { Activity, Info, MousePointer2, Sparkles, Waves, X } from "lucide-react";
 
