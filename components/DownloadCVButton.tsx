@@ -12,6 +12,11 @@ const DownloadCVButton: FunctionComponent = () => {
   const params = useParams<{ locale: Locales }>();
   const locale = params?.locale ?? "en";
 
+  const resumeDocId = {
+    pl: "1FIFONowlGVTOP0HwvhOCvfGZ2MKLD13q",
+    en: "1zIEPJC4ukdAtxWpa_xSTsffSRrqeW59g",
+  }[locale];
+
   return (
     <Button
       asChild
@@ -20,7 +25,7 @@ const DownloadCVButton: FunctionComponent = () => {
       className="uppercase flex items-center gap-2"
     >
       <a
-        href={`/assets/Krystian_Wasilewski_CV_${locale.toUpperCase()}.pdf`}
+        href={`https://docs.google.com/document/d/${resumeDocId}/export?format=pdf`}
         target="_blank"
         rel="noopener noreferrer"
       >
