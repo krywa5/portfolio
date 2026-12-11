@@ -38,11 +38,3 @@ A modern, hybrid web application built with **Next.js (App Router)**, combining 
 
 - **Node.js** (v18+ or v20+ recommended)
 - **npm** / yarn / pnpm
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/portfolio.git](https://github.com/your-username/portfolio.git)
-   cd portfolio
-   ```
